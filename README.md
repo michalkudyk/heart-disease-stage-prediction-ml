@@ -1,14 +1,17 @@
-# Heart disease stage prediction
+# Heart Disease Stage Prediction
 
 [![CI](https://github.com/michalkudyk/heart-disease-stage-prediction-ml/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/michalkudyk/heart-disease-stage-prediction-ml/actions/workflows/ci.yml)
 
-## Executive Summary
-
-**Which model wins depends on the metric.** On the same 76 held-out Cleveland records, a two-stage neural network classified 57 records correctly (75.00%), four more than a flat SVM (69.74%). The SVM achieved higher mean recall across the three classes (71.76% vs 67.67%). The neural network identified only 6 of 12 severe cases.
-
-This project compares direct multiclass prediction with a binary disease detector followed by a severity classifier. It is an educational benchmark on a small historical dataset. The stage names are project conventions and have no validated clinical interpretation.
+A reproducible machine learning benchmark for predicting both the **presence** and **severity stage** of heart disease on the [UCI Cleveland clinical dataset](https://archive.ics.uci.edu/dataset/45/heart+disease) (303 records, 13 predictors). It compares six model families (**SVM, Gaussian Naive Bayes, Random Forest, Extra Trees, XGBoost, and MLP**) across direct multiclass classification and a custom two-stage cascade (`TwoStageClf`: binary disease detection followed by severity grading).
 
 [Analysis notebook](notebooks/heart_disease_analysis.ipynb) · [Model searches](reports/models.csv) · [End-to-end results](reports/systems.csv)
+
+## Executive Summary
+
+- **Binary detection is strong; severity grading is the bottleneck.** Detecting disease (`0` vs `>0`) reaches **86.84% Accuracy / 86.76% Macro-F1** with both XGBoost (2.48 s) and MLP (~142–148 s), whereas 5-class flat classification tops out at 56.58% Accuracy (37.06% Balanced Accuracy) due to severe class imbalance.
+- **Which 3-class model wins depends on the metric.** After grouping stages into three classes (`0`, `1–2`, `3–4`), a two-stage `MLP + MLP` cascade classifies 57 of 76 held-out records correctly (**75.00% Accuracy**, **68.72% Macro-F1**) — four more than a flat `SVM` (69.74%). However, the flat `SVM` achieves higher **Balanced Accuracy (71.76% vs 67.67%)** because the MLP pair identifies only 6 of 12 severe cases.
+
+*Scope note: This is an educational benchmark on a small historical dataset; grouped stage names are project conventions and have no validated clinical interpretation.*
 
 ## Data and evaluation
 
