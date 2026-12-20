@@ -1,0 +1,35 @@
+[project]
+name = "heart-disease-stage-prediction-ml"
+version = "0.1.0"
+description = "Flat and two-stage classification on the UCI Cleveland dataset"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Michał Kudyk" }]
+dependencies = [
+    "ipykernel==6.30.1",
+    "joblib>=1.3",
+    "matplotlib==3.10.0",
+    "numpy==2.0.2",
+    "pandas==2.2.2",
+    "scikit-learn==1.6.1",
+    "scipy==1.15.3",
+    "threadpoolctl>=3.1",
+    "ucimlrepo==0.0.7",
+    "xgboost-cpu==3.0.5",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "ruff>=0.12,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+# Standalone entry points add the repository root before importing src.
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]
+"notebooks/*.ipynb" = ["E402"]
